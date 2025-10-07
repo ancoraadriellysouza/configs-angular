@@ -24,10 +24,10 @@ file-system/
 ### 2. Criar o **Componente Principal**
 
 ```bash
-ng g component file-system
+ng g component file-system --module file-system
 ```
 
-👉 Gera:
+👉 Além dos arquivos abaixo, o Angular CLI já adiciona automaticamente o componente nas `declarations` do `FileSystemModule` indicado pela flag `--module`.
 
 ```
 file-system/
@@ -37,19 +37,7 @@ file-system/
  └── file-system.component.spec.ts
 ```
 
-E deve ser registrado no `file-system.module.ts`:
-
-```ts
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FileSystemComponent } from './file-system.component';
-
-@NgModule({
-  declarations: [FileSystemComponent], // declaração
-  imports: [CommonModule],
-})
-export class FileSystemModule {}
-```
+Caso o módulo tenha sido criado sem roteamento, lembre-se de importar manualmente o `CommonModule` e, quando necessário, o `RouterModule`.
 
 ---
 
@@ -67,20 +55,20 @@ mkdir file-system/services
 ### 4. Criar **Componentes Filhos** dentro de `components/`
 
 ```bash
-ng g component file-system/components/nome-do-componente
+ng g component file-system/components/nome-do-componente --module file-system
 ```
 
-👉 Esses componentes também devem ser adicionados no `declarations` do `file-system.module.ts`.
+👉 Com a flag `--module file-system` o Angular CLI já adiciona automaticamente o componente às `declarations` do `FileSystemModule`.
 
 ---
 
 ### 5. Criar **Directives** dentro de `directives/`
 
 ```bash
-ng g directive file-system/directives/nome-da-directive
+ng g directive file-system/directives/nome-da-directive --module file-system
 ```
 
-👉 Também entram no `declarations` do `file-system.module.ts`.
+👉 O CLI já realiza o registro nas `declarations` do `FileSystemModule`.
 
 ---
 
